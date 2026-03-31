@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Vida | Engenharia Mecânica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primaria: #2563eb; /* Azul Engenharia */
+            --fundo: #ffffff;
+            --texto: #1e293b;
+            --card: rgba(255, 255, 255, 0.8);
+            --borda: #e2e8f0;
+            --detalhe: #64748b;
+        }
+
+        .dark-mode {
+            --primaria: #60a5fa;
+            --fundo: #0f172a;
+            --texto: #f1f5f9;
+            --card: rgba(30, 41, 59, 0.7);
+            --borda: #334155;
+            --detalhe: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--fundo);
+            color: var(--texto);
+            overflow-x: hidden;
+        }
+
+        /* Fundo Interativo */
+        #canvas-fundo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Menu Superior */
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--borda);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -1px;
+            color: var(--primaria);
+        }
+
+        .btn-tema {
+            background: var(--primaria);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* Layout Principal */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: var(--detalhe);
+            font-size: 1.1rem;
+        }
+
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .card-cheio { grid-column: span 2; }
+
+        h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primaria);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Elementos de Conteúdo */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--borda);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .progresso-container {
+            height: 8px;
+            background: var(--borda);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progresso-barra {
+            height: 100%;
+            background: var(--primaria);
+            width: 0%;
+            transition: width 1.5s ease-out;
+        }
+
+        .lista-tecnica {
+            list-style: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .lista-tecnica li {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--borda);
+            padding-bottom: 4px;
+        }
+
+        .carro-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: var(--detalhe);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-dashboard { grid-template-columns: 1fr; }
+            .card-cheio { grid-column: span 1; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-fundo"></canvas>
+
+    <nav>
+        <div class="logo">ENG.MECÂNICA_2026</div>
+        <button class="btn-tema" onclick="toggleTema()">ALTERAR MODO</button>
+    </nav>
+
+    <div class="container">
+        <header>
+            <p>PLANEJAMENTO DE CARREIRA E MOBILIDADE</p>
+            <h1>O Projeto de Vida</h1>
+        </header>
+
+        <div class="grid-dashboard">
+            
+            <section class="card">
+                <h2>01. Perfil do Engenheiro</h2>
+                <div class="status-badge">IDADE: 18 ANOS</div>
+                <p>Focado em transformar teoria em prática. O objetivo atual é conciliar os estudos de <strong>Cálculo e Física</strong> com a conquista da independência de locomoção.</p>
+                <div style="margin-top: 20px;">
+                    <ul class="lista-tecnica">
+                        <li><span>Nível de Estudo</span> <span>Graduação (1º Ano)</span></li>
+                        <li><span>Foco Técnico</span> <span>Sistemas Automotivos</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>02. Jornada da Habilitação</h2>
+                <p>Processo de obtenção da CNH Categoria B. Essencial para a prática da engenharia de campo.</p>
+                <div class="progresso-container">
+                    <div class="progresso-barra" id="barra-cnh"></div>
+                </div>
+                <ul class="lista-tecnica">
+                    <li><span>Exames Iniciais</span> <span>CONCLUÍDO</span></li>
+                    <li><span>Aulas Teóricas</span> <span>EM PROGRESSO</span></li>
+                    <li><span>Prática de Direção</span> <span>BLOQUEADO</span></li>
+                </ul>
+            </section>
+
+            <section class="card card-cheio">
+                <h2>03. Análise de Aquisição: Primeiro Veículo</h2>
+                <p style="margin-bottom: 20px;">Com orçamento limitado, a estratégia é focar em <strong>manutenibilidade</strong> e <strong>custo operacional</strong>.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;" id="box-carros">
+                    <div class="carro-box">
+                        <div>
+                            <strong>VW Gol G2</strong>
+                            <p style="font-size: 0.75rem; color: var(--detalhe);">Robustez de projeto</p>
+                        </div>
+                        <span style="color: var(--primaria); font-weight: bold;">R$ 9k</span>
+                    </div>
+                    <div class="carro-box">
+                        <div>
+                            <strong>Fiat Uno</strong>
+                            <p style="font-size: 0.75rem; color: var(--detalhe);">Máxima economia</p>
+                        </div>
+                        <span style="color: var(--primaria); font-weight: bold;">R$ 8k</span>
+                    </div>
+                    <div class="carro-box">
+                        <div>
+                            <strong>Chevrolet Corsa</strong>
+                            <p style="font-size: 0.75rem; color: var(--detalhe);">Conforto equilibrado</p>
+                        </div>
+                        <span style="color: var(--primaria); font-weight: bold;">R$ 10k</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: rgba(37, 99, 235, 0.05); border-radius: 12px; border: 1px solid var(--primaria);">
+                    <p style="font-size: 0.9rem;"><strong>Nota do Engenheiro:</strong> O primeiro carro será a minha bancada de testes. Priorizo o motor AP ou Fiasa pela facilidade de reparo e disponibilidade de diagramas técnicos.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>
+            © 2026 - Desenvolvido para o Planejamento Estratégico Pessoal
+        </footer>
+    </div>
+
+    <script>
+        // Lógica do Fundo Interativo (Partículas)
+        const canvas = document.getElementById('canvas-fundo');
+        const ctx = canvas.getContext('2d');
+        let partículas = [];
+
+        function ajustarTamanho() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', ajustarTamanho);
+        ajustarTamanho();
+
+        class Partícula {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.raio = 2;
+            }
+
+            desenhar() {
+                ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--primaria');
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.raio, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            atualizar() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+        }
+
+        function init() {
+            partículas = [];
+            for (let i = 0; i < 80; i++) {
+                partículas.push(new Partícula());
+            }
+        }
+
+        function animar() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            partículas.forEach((p, index) => {
+                p.atualizar();
+                p.desenhar();
+                
+                // Desenhar linhas entre partículas próximas
+                for (let j = index + 1; j < partículas.length; j++) {
+                    const dx = p.x - partículas[j].x;
+                    const dy = p.y - partículas[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (dist < 150) {
+                        ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--borda');
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(partículas[j].x, partículas[j].y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animar);
+        }
+
+        // Lógica de Troca de Tema
+        function toggleTema() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Iniciar
+        init();
+        animar();
+
+        // Animar barra de progresso após carregar
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('barra-cnh').style.width = '45%';
+            }, 500);
+        };
+    </script>
+</body>
+</html>
